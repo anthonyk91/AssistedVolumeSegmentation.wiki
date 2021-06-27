@@ -1,0 +1,23 @@
+# Assisted Volume Segmentation
+
+This page gives an overview of how these tools can be used to perform assisted segmentation of volumetric data, where no initial labelling is provided, and the user can provide some annotations and use it to train a model to segment the data.
+
+The basic overview of the process is that there is some data in 3D volume format (an array of voxels) that needs to be segmented, which may be quite large volumes (such as 3000 voxels cubed), and may include multiple samples.  The general process is as follows:
+1. Generate overview: The Assisted Volume Segmentation (AVS) tools are first used to produce an overview, which is a reduced volume representation of a sample.  
+2. Annotate overview: The overview is loaded into [3D Slicer](https://www.slicer.org/), and the user performs an annotation to define the region of interest of the sample.  An example of a slice of an overview annotation is as follows:
+![overview annotation slice](assets/overview_annotation.png)
+3. Perform tile annotation: The AWS tools are used to extracted one or more pieces from the source data and an empty annotation, and this is loaded into Slicer to produce an annotation of the piece.  This can be repeated to cover a number of initial annotated tiles.  Annotation can be performed as instance segmentation or semantic segmentation.
+![instance annotation slice](assets/instance_slice.png) ![semantic annotation slice](assets/semantic_slice.png)
+![instance annotation 3d](assets/instance_3d.png) ![semantic annotation 3d](assets/semantic_3d.png)
+4. Perform training: The data is fed into the Medical Detection Toolkit to perform training of a segmentation model from the source data.
+5. Generate annotations: A number of tiles can be generated using the model.  These can be manually corrected to improve the segmentation, and then saved as annotated tiles.
+6. Repeat annotation and training: Repeat the process of annotation, for example correcting generated annotations, or selecting additional samples, to repeat steps 3-5.
+7. Generate full segmentation: The trained model can be applied on a larger set of data to produce a full segmentation.
+
+### Installation
+
+First clone the git repository into a suitable path:
+
+```
+git clone https://github.com/anthonyk91/AssistedVolumeSegmentation.git
+```
