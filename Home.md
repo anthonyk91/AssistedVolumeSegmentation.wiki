@@ -14,10 +14,29 @@ The basic overview of the process is that there is some data in 3D volume format
 6. Repeat annotation and training: Repeat the process of annotation, for example correcting generated annotations, or selecting additional samples, to repeat steps 3-5.
 7. Generate full segmentation: The trained model can be applied on a larger set of data to produce a full segmentation.
 
-### Installation
+##  Installation
 
-First clone the git repository into a suitable path:
+Install 3D Slicer, by following the [installation instructions](https://download.slicer.org/).
 
+Find a suitable project directory and clone the AVS git repository:
 ```
 git clone https://github.com/anthonyk91/AssistedVolumeSegmentation.git
+cd AssistedVolumeSegmentation
+```
+Get the [MedicalDetectionToolkit project](https://github.com/MIC-DKFZ/medicaldetectiontoolkit).  This can be done either by cloning or downloading a zip.  We need to check out a specific commit, and apply a patch, which can be done as follows:
+```
+cd 3rdparty
+
+# use either method 1, by zip:
+wget https://github.com/MIC-DKFZ/medicaldetectiontoolkit/archive/f678bc5.zip
+unzip f678bc5.zip
+ln -s medicaldetectiontoolkit-f678bc5e91c37d7468e69e174b5048c8bb91e6c8 medicaldetectiontoolkit
+
+# or method 2, by git clone:
+git clone https://github.com/MIC-DKFZ/medicaldetectiontoolkit.git
+git -C medicaldetectiontoolkit checkout f678bc5
+rm -rf medicaldetectiontoolkit/.git
+
+# now apply patch
+patch -p0 < mdt.patch
 ```
