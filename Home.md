@@ -20,6 +20,7 @@ Install 3D Slicer, by following the [installation instructions](https://download
 
 Find a suitable project directory and clone the AVS git repository:
 ```
+# for example we will assume we are in the ~/workspace directory at this point.
 git clone https://github.com/anthonyk91/AssistedVolumeSegmentation.git
 cd AssistedVolumeSegmentation
 ```
@@ -40,3 +41,18 @@ rm -rf medicaldetectiontoolkit/.git
 # now apply patch
 patch -p0 < mdt.patch
 ```
+Next the python virtual environment needs to be created, and to install the dependent packages.  We will create a projects folder and create the virtual environment folder under it.  This assumes that `venv` is installed with python.  The current approach has been tested on python3.9, there should be some flexibility with python versions however the package versions in `requirements-*.txt` may need editing.
+```
+# go back to the ~/workspace directory for example, and create a projects folder
+cd ../..
+mkdir avs_projects
+cd avs_projects
+# now create the virtual environment and activate it
+python3 -m venv venv
+. venv/bin/activate
+# install the packages.  we will use the requirements file that has been tested on python3.9
+pip3 install -r ../AssistedVolumeSegmentation/requirements.txt
+# add a path to the AVS directory so it is included as a package.
+pip3 install -e ../AssistedVolumeSegmentation
+```
+Next we can continue with [Creating a new project](Creating-a-new-project)
