@@ -44,7 +44,8 @@ When an annotation has been produced, save the annotation by clicking Save, ensu
 
 An example of an annotated overview is as follows, showing a slice and a 3D representation:
 
-![overview annotation slice](assets/overview_annotation.png) ![overview annotation 3d](assets/overview_3d.png)
+<img src="https://github.com/anthonyk91/AssistedVolumeSegmentation/blob/main/assets/overview_annotation.png" alt="overview annotation slice" height=300>
+<img src="https://github.com/anthonyk91/AssistedVolumeSegmentation/blob/main/assets/overview_3d.png" alt="overview annotation 3d" height=300><br>
 
 4. Find the annotation piece map
 
