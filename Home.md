@@ -29,15 +29,16 @@ Get the [MedicalDetectionToolkit project](https://github.com/MIC-DKFZ/medicaldet
 ```
 cd 3rdparty
 
-# use either method 1, by zip:
-wget https://github.com/MIC-DKFZ/medicaldetectiontoolkit/archive/f678bc5.zip
-unzip f678bc5.zip
-ln -s medicaldetectiontoolkit-f678bc5e91c37d7468e69e174b5048c8bb91e6c8 medicaldetectiontoolkit
-
-# or method 2, by git clone:
+# use either method 1, by git clone:
 git clone https://github.com/MIC-DKFZ/medicaldetectiontoolkit.git
 git -C medicaldetectiontoolkit checkout f678bc5
 rm -rf medicaldetectiontoolkit/.git
+
+# or method 2, by zip:
+# wget https://github.com/MIC-DKFZ/medicaldetectiontoolkit/archive/f678bc5.zip
+# unzip f678bc5.zip
+# ln -s medicaldetectiontoolkit-f678bc5e91c37d7468e69e174b5048c8bb91e6c8 medicaldetectiontoolkit
+
 
 # now apply patch
 patch -p0 < mdt.patch
