@@ -7,7 +7,7 @@ python3 get_annotation_piece.py --config_file $CURRENT_PROJECT/project_config.ya
 ```
 
 This will generate an annotation tile and an empty segmentation file to record the annotation in, which is placed in the corresponding `sample_121431/inprogress` folder.  It is possible to choose a specific tile for annotation by passing `--index 5 1 3` as a parameter 
-with the corresponding tile index.  After producing a tile, the manual annotation is done by running for example:
+with the corresponding tile index.  To annotate tiles for different subdirectories of the project the `--subdir` parameter can be changed.  After producing a tile, the manual annotation is done by running for example:
 
 ```
 Slicer $CURRENT_PROJECT/sample_121431/inprogress/27_39_27_data.nii.gz $CURRENT_PROJECT/sample_121431/inprogress/27_39_27_annot.seg.nrrd
