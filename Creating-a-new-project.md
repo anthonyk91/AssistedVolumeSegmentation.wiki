@@ -1,66 +1,50 @@
 The following steps can be used to create a new project.  We will assume that the AVS code is installed in `~/workspace/AssistedVolumeSegmentation` and we will be creating our project under `~/workspace/avs_projects/`.
 
-1. Create a project directory and a sample project config:
+1. Create a project directory and a sample project config (correcting paths as necessary):
 
 ```
-mkdir ~/workspace/avs_projects/highres_data
-cd ~/workspace/avs_projects/highres_data
-cp ~/workspace/AssistedVolumeSegmentation/sample_project_config.yaml project_config.yaml
+export PROJECTS_PATH=~/workspace/avs_projects
+export AVS_PATH=~/workspace/AssistedVolumeSegmentation
+mkdir $PROJECTS_PATH/highres_data
+cd $PROJECTS_PATH/highres_data
+cp $AVS_PATH/sample_project_config.yaml project_config.yaml
 ```
 Edit the project config file to set various parameters, for example to specify where the source data is located.  The project config file
 is commented to describe each of the parameters.
 
 2. Create overview of a sample
 
-example:
-python3 get_data_overview.py --config_file sample_project_defined/project_config.yaml --subdir 0
+An overview is a reduced resolution representation of the source data, which can be loaded into memory to annotate the region of interest.  The command for generating an overview is as follows.  This assumes we are in the path with the AVS scripts, and have activated the virtual environment.
 
-This specifies a "subdir" number, which (seems to) correspond with a data source
-specification in the project config file.  There is a list of source directories and
-corresponding names (subdir names?), which can be referred do by an index, which is
-the subdir number used in the above parameters.
+```
+cd $AVS_PATH
+python3 get_data_overview.py --config_file $PROJECTS_PATH/highres_data/project_config.yaml --subdir 0
+```
+This specifies a "subdir" number, which corresponds with a data source specification in the project config file (the number corresponds with the order in the list).
 
-This produces an overview volume, which is the source data with reduced resolution.
-In this case this is written to sample_project_defined/sample_121343/overviews/sample_stack.nii.gz
-It also creates an initial coverage annotation, which is used to define the valid
-regions, which will be used for annotation and segmentation.  In this case this is
-generated in sample_project_defined/sample_121343/overviews/sample_stack.seg.nrrd
+This produces an overview volume for the sample, which is the source data with reduced resolution. In this case this is written to `$PROJECTS_PATH/highres_data/sample_121431/overviews/sample_stack.nii.gz`.  It also creates an initial coverage annotation, which is used to define the valid regions, which will be used for annotation and segmentation.  In this case the (empty) annotation file is generated in `$PROJECTS_PATH/highres_data/sample_121431/overviews/sample_stack.seg.nrrd`.
 
 3. Perform coverage annotation
 
-The next step is to manually define the valid regions within the volume.  Slicer can
-be run from the command line with the data and initial coverage annotation file,
-which allows changes to be saved directly into the coverage file.  (or the files can
+The next step is to manually define the valid regions within the volume.  Slicer can be run from the command line with the data and initial coverage annotation file, which allows changes to be saved directly into the coverage file.  (or alternatively the files can
 be opened manually in Slicer).
 
-example launch command (full paths removed):
-Slicer sample_project_defined/sample_121343/overviews/sample_stack.nii.gz sample_project_defined/sample_121343/overviews/sample_stack.seg.nrrd
+example launch command:
+```
+Slicer $PROJECTS_PATH/highres_data/sample_121343/overviews/sample_stack.nii.gz sample_project_defined/sample_121343/overviews/sample_stack.seg.nrrd
+```
+it is also possible to do this launch directly from the `get_data_overview.py` script (and also `get_annotation_piece.py`) by passing `--launch` as a parameter.
 
-We want to annotate one segment object that defines the covered region.  This is done
-in the "Segment Editor" mode (chosen from the drop down menu).  It may also help to
-change to "Red slice only" view (or similar) to get a larger view rather than viewing
+We want to annotate one segment object that defines the covered region.  This is done in the "Segment Editor" mode (chosen from the drop down menu).  It may also help to change to "Red slice only" view (or similar) to get a larger view rather than viewing
 from each dimension.
 
-It is probably good to browse the data first to find which regions are well defined,
-you can zoom in using ctrl+mouse wheel, and move up/down slices using the mouse wheel.
+Perform annotation to define the region of interest by creating one segment and marking all of the region of interest within the segment.  This can be done by manual drawing such as using "Paint" and "Erase" tools (a sphere brush can help), or by defining individual layers at a time using "Level tracing" to define the boundary of the region of interest, along with "Fill between slices" to interpolate between layers (this is a fast method if it works on the data).  If you are unable to draw regions to define the segment, check that the "Master volume" is set to the data volume, and that under "Specify geometry" (the cube button to the right of Master volume) the "Source geometry" is set to the data layer.
 
--> looking at sample_121343 it seems that the reduced resolution overview is not
-great for identifying well defined regions, as the downsampling makes the necessary
-detail hard to see.  so maybe it is necessary to define valid regions differently.
+When an annotation has been produced, save the annotation by clicking Save, ensure that the annotation data is chosen (eg `sample_stack.seg.nrrd`) and save the file (it is not necessary to save the scene file, but can be useful in some cases).  If the segmentation file name has been changed (Slicer does this in some cases) its easiest to change it back to `sample_stack.seg.nrrd`, but just make sure that the saved overview annotation corresponds with the filename in the `project_config.yaml` file (and note it expects the same filename for each subdirectory).
 
-another option is to define validity along with cell annotation.  eg define coverage
-as the whole sample region (as previously), and then add an extra step before cell
-annotation to define valid regions.  or add a special annotation object to define
-valid regions.
+An example of an annotated overview is as follows, showing a slice and a 3D representation:
 
-For now we can focus on working with valid data, for example using high resolution data,
-or working on lower resolution data assuming it is ok.
-
-Todo: Manual annotating currently seems to have an inconvenience, where if Slicer is run with the sample
- coverage segmentation, it suggests to save the file again later under a different name, eg
- saving it as sample_stack_1.seg.nrrd instead of sample_stack.seg.nrrd .  This doesn't seem to
- occur for tile annotations, so maybe it is a property of the sample seg file that has been
- created
+![overview annotation slice](assets/overview_annotation.png) ![overview annotation 3d](assets/overview_3d.png)
 
 4. Find the annotation piece map
 
