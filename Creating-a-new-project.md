@@ -4,7 +4,6 @@ The following steps can be used to create a new project.  We will assume that th
 
 ```
 export PROJECTS_PATH=~/workspace/avs_projects
-export AVS_PATH=~/workspace/AssistedVolumeSegmentation
 mkdir $PROJECTS_PATH/highres_data
 cd $PROJECTS_PATH/highres_data
 cp $AVS_PATH/sample_project_config.yaml project_config.yaml
