@@ -24,6 +24,7 @@ Find a suitable project directory and clone the AVS git repository:
 # for example we will assume we are in the ~/workspace directory at this point.
 git clone https://github.com/anthonyk91/AssistedVolumeSegmentation.git
 cd AssistedVolumeSegmentation
+export AVS_PATH=`pwd`
 ```
 Get the [MedicalDetectionToolkit project](https://github.com/MIC-DKFZ/medicaldetectiontoolkit).  This can be done either by cloning or downloading a zip.  We need to check out a specific commit, and apply a patch, which can be done as follows:
 ```
@@ -54,7 +55,9 @@ python3 -m venv venv
 . venv/bin/activate
 # install the packages.  we will use the requirements file that has been tested on python3.9
 pip3 install -r ../AssistedVolumeSegmentation/requirements.txt
-# add a path to the AVS directory so it is included as a package.
-pip3 install -e ../AssistedVolumeSegmentation
+# add a path to the AVS directory so it is accessible in the python path from the virtual environment. this creates a .pth
+# file containing the path to the AssistedVolumeSegmentation directory, and then moves it to the venv/lib/python3.?/site-packages path
+echo $AVS_PATH > AssistedVolumeSegmentation.pth
+mv AssistedVolumeSegmentation.pth `python3 -m site --user-site`
 ```
 Next we can continue with [Creating a new project](Creating-a-new-project)
