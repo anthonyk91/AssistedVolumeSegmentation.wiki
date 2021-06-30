@@ -20,6 +20,7 @@ Create a folder for holding the output of the experiments, including saved model
 
 ```
 mkdir $CURRENT_PROJECT/exp_output
+cd $AVS_PATH/3rdparty/medicaldetectiontoolkit
 python3 exec.py --mode train --folds 0 --exp_source $AVS_PATH/mdt_experiment --exp_dir $CURRENT_PROJECT/exp_output
 ```
 
