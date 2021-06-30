@@ -9,12 +9,11 @@ To run training, first set the following environment variable to specify how the
 export ANNOTATION_CONFIG=$CURRENT_PROJECT/project_config.yaml
 ```
 
-Change to the MDT folder and run training, specifying the project folder of the annotation system:
+Create a folder for holding the output of the experiments, including saved models, and run training, specifying the project folder of the annotation system:
 
 ```
-cd $AVS_PATH/3rdparty/medicaldetectiontoolkit
 mkdir $CURRENT_PROJECT/exp_output
-python3 exec.py --mode train --folds 0 --exp_source ../../mdt_experiment --exp_dir $CURRENT_PROJECT/exp_output
+python3 exec.py --mode train --folds 0 --exp_source $AVS_PATH/mdt_experiment --exp_dir $CURRENT_PROJECT/exp_output
 ```
 
 This will run the training script and store the trained model under the experiment directory (specified in exp_dir).  Training will be performed using the annotated tiles from all of the project subdirectories, as they are considered as part of the same data distribution.  The `--folds 0` parameter specifies that one set of training will be run (additional folds are used to produce multiple training models for testing). If you want to look into more details of how the MDT program works there is more information in the [project repository](https://github.com/MIC-DKFZ/medicaldetectiontoolkit).
@@ -26,7 +25,7 @@ This can be run using "test" mode of the training tool, which can be run as foll
 
 ```
 export GENERATE_SUBDIR_NUMBER=0
-python3 exec.py --mode test --folds 0 --exp_source ../../mdt_experiment --exp_dir $CURRENT_PROJECT/exp_output
+python3 exec.py --mode test --folds 0 --exp_source $AVS_PATH/mdt_experiment --exp_dir $CURRENT_PROJECT/exp_output
 ```
 This will produce a number of generated tiles, which can be used for observing the output from the trained model and correcting the output to produce new annotations.  The number of tiles that will be produced is set by the `generate_number_tiles` parameter in the `project_config.yaml` file.  The environment variable `GENERATE_SUBDIR_NUMBER` specifies which data subdir should be used to produce generated segmentations from.
 
