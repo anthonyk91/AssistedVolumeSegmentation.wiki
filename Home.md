@@ -55,6 +55,8 @@ python3 -m venv venv
 . venv/bin/activate
 # install the packages.  we will use the requirements file that has been tested on python3.9
 pip3 install -r ../AssistedVolumeSegmentation/requirements.txt
+# add the MDT tools to the python venv
+pip3 install -e ../AssistedVolumeSegmentation/3rdparty/medicaldetectiontoolkit
 # add a path to the AVS directory so it is accessible in the python path from the virtual environment. this creates a .pth
 # file containing the path to the AssistedVolumeSegmentation directory, and then moves it to the venv/lib/python3.?/site-packages path
 echo $AVS_PATH > AssistedVolumeSegmentation.pth
