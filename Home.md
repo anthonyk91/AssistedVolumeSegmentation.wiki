@@ -32,17 +32,17 @@ cd 3rdparty
 
 # use either method 1, by git clone:
 git clone https://github.com/MIC-DKFZ/medicaldetectiontoolkit.git
-git -C medicaldetectiontoolkit checkout f678bc5
+git -C medicaldetectiontoolkit checkout 87f279e
 rm -rf medicaldetectiontoolkit/.git
 
 # or method 2, by zip:
-# wget https://github.com/MIC-DKFZ/medicaldetectiontoolkit/archive/f678bc5.zip
-# unzip f678bc5.zip
-# ln -s medicaldetectiontoolkit-f678bc5e91c37d7468e69e174b5048c8bb91e6c8 medicaldetectiontoolkit
+# wget https://github.com/MIC-DKFZ/medicaldetectiontoolkit/archive/87f279e.zip
+# unzip 87f279e.zip
+# ln -s medicaldetectiontoolkit-87f279eca3a33920a535f82ae40014fec6e82418 medicaldetectiontoolkit
 
 
 # now apply patch
-patch -p0 < mdt.patch
+patch -p0 < mdt_torch1x.patch
 ```
 Next the python virtual environment needs to be created, and to install the dependent packages.  We will create a projects folder and create the virtual environment folder under it.  This assumes that `venv` is installed with python.  The current approach has been tested on python3.9, there should be some flexibility with python versions however the package versions in `requirements-*.txt` may need editing.
 ```
