@@ -3,6 +3,13 @@
 
 Once some annotation has been done a segmentation model can be trained.  (The number of annotated tiles required is not clear, it may be sufficient to use one or two as a start).
 
+Before training, it is necessary to check/update the `data_stats` values in the `project_config.yaml` file for the project.  This can be done by running:
+
+```
+python3 find_stats.py --config_file=$CURRENT_PROJECT/project_config.yaml --subdir 0
+```
+(currently it requires a subdir to be specified and will only collect stats on that subdir, this [will be updated](https://github.com/anthonyk91/AssistedVolumeSegmentation/issues/7) to collect stats from all of the subdirs together)
+
 To run training, first set the following environment variable to specify how the annotation data should be accessed, for example:
 
 ```
