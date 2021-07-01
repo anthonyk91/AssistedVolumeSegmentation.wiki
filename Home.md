@@ -13,7 +13,7 @@ The basic overview of the process is that there is some data in 3D volume format
 
 4. Perform training: The data is fed into the [Medical Detection Toolkit](https://github.com/MIC-DKFZ/medicaldetectiontoolkit) to perform training of a segmentation model from the source data.
 
-5. Generate annotations: A number of tiles can be generated using the model.  These can be manually corrected to improve the segmentation, and then saved as annotated tiles.
+5. Generate annotations: A number of tiles with generated annotations are produced using the model.  These are manually corrected to improve the segmentation, and then saved as annotated tiles.
 
 6. Repeat annotation and training: Repeat the process of annotation, for example correcting generated annotations, or selecting additional samples, to repeat steps 3-5.
 
