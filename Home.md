@@ -10,9 +10,12 @@ The basic overview of the process is that there is some data in 3D volume format
 3. Perform tile annotation: The AWS tools are used to extracted one or more pieces from the source data and an empty annotation, and this is loaded into Slicer to produce an annotation of the piece.  This can be repeated to cover a number of initial annotated tiles.  Annotation can be performed as instance segmentation or semantic segmentation.
 <img src="https://github.com/anthonyk91/AssistedVolumeSegmentation/blob/main/assets/instance_slice.png" alt="instance annotation slice" height=300>
 <img src="https://github.com/anthonyk91/AssistedVolumeSegmentation/blob/main/assets/instance_3d.png" alt="instance annotation 3d" height=300><br>
-4. Perform training: The data is fed into the Medical Detection Toolkit to perform training of a segmentation model from the source data.
+4. Perform training: The data is fed into the [Medical Detection Toolkit](https://github.com/MIC-DKFZ/medicaldetectiontoolkit) to perform training of a segmentation model from the source data.
+
 5. Generate annotations: A number of tiles can be generated using the model.  These can be manually corrected to improve the segmentation, and then saved as annotated tiles.
+
 6. Repeat annotation and training: Repeat the process of annotation, for example correcting generated annotations, or selecting additional samples, to repeat steps 3-5.
+
 7. Generate full segmentation: The trained model can be applied on a larger set of data to produce a full segmentation.
 
 ##  Installation
