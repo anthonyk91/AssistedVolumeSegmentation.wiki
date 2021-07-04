@@ -3,7 +3,7 @@
 Run the script to produce a tile at random from the source data:
 
 ```
-python3 get_annotation_piece.py --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
+python3 -m get_annotation_piece --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
 ```
 
 This will generate an annotation tile and an empty segmentation file to record the annotation in, which is placed in the corresponding `sample_121431/inprogress` folder.  It is possible to choose a specific tile for annotation by passing `--index 5 1 3` as a parameter 
@@ -46,7 +46,7 @@ boundary with neighbouring pieces, and places the resulting piece in `$CURRENT_P
 An example of how this is run is as follows:
 
 ```
-python3 set_piece_complete.py --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0 --index 27 39 27 
+python3 -m set_piece_complete --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0 --index 27 39 27 
 ```
 
 The index number represents the tile number, and can be found from the file name of the tile that
