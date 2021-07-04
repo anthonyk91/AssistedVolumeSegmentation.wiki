@@ -66,9 +66,8 @@ rm -rf medicaldetectiontoolkit/.git
 # now apply patch
 patch -p0 < mdt_torch1x.patch
 
-# and install the package
-cd medicaldetectiontoolkit
-pip3 install -e .
+# and install the MDT package
+pip3 install -e medicaldetectiontoolkit
 ```
 
 Next we can continue with [Creating a new project](Creating-a-new-project)
