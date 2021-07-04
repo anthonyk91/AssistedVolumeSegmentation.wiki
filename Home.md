@@ -68,7 +68,7 @@ patch -p0 < mdt_torch1x.patch
 
 # and install the package
 cd medicaldetectiontoolkit
-python3 setup.py install
+pip3 install -e .
 ```
 
 Next we can continue with [Creating a new project](Creating-a-new-project)
