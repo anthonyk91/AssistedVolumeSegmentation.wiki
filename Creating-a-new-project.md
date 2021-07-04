@@ -19,7 +19,7 @@ An overview is a reduced resolution representation of the source data, which can
 
 ```
 cd $AVS_PATH
-python3 get_data_overview.py --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
+python3 -m get_data_overview --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
 ```
 This specifies a "subdir" number, which corresponds with a data source specification in the project config file (the number corresponds with the order in the list).
 
@@ -53,13 +53,13 @@ An example of an annotated overview is as follows, showing a slice and a 3D repr
 After the region of interest has been defined, a map of the tiles that are within the covered region is produced.  Run the following script to generate the annotation tile map from the coverage segmentation:
 
 ```
-python3 find_annotation_pieces.py --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
+python3 -m find_annotation_pieces --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
 ```
 
 An optional task that can be performed after finding the annotation piece map is to produce a copy of the source data using tiles just within the defined region.  This creates tiles of the source data, stored in `$PROJECTS_PATH/highres_data/sample_121431/sources` (or whatever the name of the project and subdir folder is). This is generally a fair bit smaller in storage size than the original source.  This can be done by running:
 
 ```
-python3 map_source_data.py --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
+python3 -m map_source_data --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
 ```
 
 (If the size of the tiles has not been checked yet it may be best to create an annotation piece from step 5 under Performing Annotation and view it, to see if the size of the tile is suitable for annotation.  If the size needs changing, just update the project_config file, delete any tiles in the inprogress or sources folders and run step 4. again).
