@@ -56,4 +56,4 @@ The next step is to run the trained model on the full source data, producing ann
 export GENERATE_FULL=1
 python3 -m exec --mode test --folds 0 --exp_source $AVS_PATH/mdt_experiment --exp_dir $CURRENT_PROJECT/exp_output
 ```
-This will generate an annotation for each tile and record it in a common array in HDF5 format, for example `$CURRENT_PROJECT/sample_121431/generated_data.h5`.  This will run on each subdir of the data and produce a separate output file for each subdir.
+This will generate an annotation for each tile and record it in a common array in HDF5 format, for example `$CURRENT_PROJECT/sample_121431/generated_data.h5`.  This will run on each subdir of the data and produce a separate output file for each subdir.  Currently generating full output is supported for semantic segmentation with one class.
