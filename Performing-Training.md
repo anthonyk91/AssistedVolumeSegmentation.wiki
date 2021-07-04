@@ -52,4 +52,9 @@ is producing suitable segmentations.
 
 10. Run inference on all tiles and produce a common segmentation of the dataset.
 
-The next step is to run the trained model on the full source data, producing annotations for each tile and storing the results into a common array, which is recorded in an HDF5 file.  This is not currently implemented.
+The next step is to run the trained model on the full source data, producing annotations for each tile and storing the results into a common array, which is recorded in an HDF5 file.  This can be run as follows:
+```
+export GENERATE_FULL=1
+python3 exec.py --mode test --folds 0 --exp_source $AVS_PATH/mdt_experiment --exp_dir $CURRENT_PROJECT/exp_output
+```
+This will generate an annotation for each tile and record it in a common array in HDF5 format, for example `$CURRENT_PROJECT/sample_121431/generated_data.h5`.  This will run on each subdir of the data and produce a separate output file for each subdir.
