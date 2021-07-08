@@ -30,44 +30,14 @@ git clone https://github.com/anthonyk91/AssistedVolumeSegmentation.git
 cd AssistedVolumeSegmentation
 export AVS_PATH=`pwd`
 ```
-Next the python virtual environment needs to be created, and to install the dependent packages.  We will create a projects folder and create the virtual environment folder under it.  This assumes that `venv` is installed with python.  The current approach has been tested on python3.9, there should be some flexibility with python versions however the package versions in `requirements.txt` may need editing.
+Next the python virtual environment needs to be created, and to install the dependent packages.  Here we will create the virtual environment folder under the AVS package directory.  This assumes that `venv` is installed with python.  The current approach has been tested on python3.9, there should be some flexibility with python versions however the package versions in `requirements.txt` may need editing for different versions.  The following approach will install AVS and its dependencies.
 ```
-# go back to the ~/workspace directory for example, and create a projects folder
-cd ..
-mkdir avs_projects
-cd avs_projects
 # now create the virtual environment and activate it
 python3 -m venv venv
 . venv/bin/activate
-# install the packages.  we will use the requirements file that has been tested on python3.9
-pip3 install -r $AVS_PATH/requirements.txt
-# add a path to the AVS directory so it is accessible in the python path from the virtual environment. this creates a .pth
-# file containing the path to the AssistedVolumeSegmentation directory, and then moves it to the venv/lib/python3.?/site-packages path
-echo $AVS_PATH > AssistedVolumeSegmentation.pth
-mv AssistedVolumeSegmentation.pth `python3 -m site --user-site`
+# run the install script
+python3 setup.py install
 ```
-Get the [MedicalDetectionToolkit project](https://github.com/MIC-DKFZ/medicaldetectiontoolkit) (MDT).  This can be done either by cloning or downloading a zip.  The MDT project is only necessary for installing on a machine used for running training/inference of models (it is not needed for annotation.  Installing MDT will require CUDA to be installed.
-
-To install MDT we need to check out a specific commit, and apply a patch, which can be done as follows:
-```
-cd $AVS_PATH/3rdparty
-
-# use either method 1, by git clone:
-git clone https://github.com/MIC-DKFZ/medicaldetectiontoolkit.git
-git -C medicaldetectiontoolkit checkout 87f279e
-rm -rf medicaldetectiontoolkit/.git
-
-# or method 2, by zip:
-# wget https://github.com/MIC-DKFZ/medicaldetectiontoolkit/archive/87f279e.zip
-# unzip 87f279e.zip
-# ln -s medicaldetectiontoolkit-87f279eca3a33920a535f82ae40014fec6e82418 medicaldetectiontoolkit
-
-
-# now apply patch
-patch -p0 < mdt_torch1x.patch
-
-# and install the MDT package
-pip3 install -e medicaldetectiontoolkit
-```
+If there are problems with an installation and it needs to be reinstalled or upgraded, the most reliable approach at the moment is to deactivate from the virtual environment (run `deactivate`), remove the `venv` directory, remove `3rdparty/medicaldetectiontoolkit*`, remove `python-patch-master` and run the above installation again.
 
 Next we can continue with [Creating a new project](Creating-a-new-project)
