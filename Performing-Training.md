@@ -6,7 +6,7 @@ Once some annotation has been done a segmentation model can be trained.  (The nu
 Before training, it is necessary to check/update the `data_stats` values in the `project_config.yaml` file for the project.  This can be done by running:
 
 ```
-python3 -m find_stats --config_file=$CURRENT_PROJECT/project_config.yaml --subdir 0
+find_stats --config_file=$CURRENT_PROJECT/project_config.yaml --subdir 0
 ```
 (currently it requires a subdir to be specified and will only collect stats on that subdir, this [will be updated](https://github.com/anthonyk91/AssistedVolumeSegmentation/issues/7) to collect stats from all of the subdirs together)
 
@@ -41,7 +41,7 @@ This will produce a number of generated tiles, which can be used for observing t
 In order to correct the model, the segmentations output from the model can be loaded as initial annotations, and manually corrected.  To produce an annotation tile using generated annotations, the following command can be used:
 
 ```
-python3 -m get_annotation_piece --read_generated --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
+get_annotation_piece --read_generated --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
 ```
 
 This is a variation on step 5 above, starting with a generated annotation instead of an empty one. After a piece is generated, it can be loaded in Slicer, modified and saved, and then marked as completed when finished.
