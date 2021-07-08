@@ -1,9 +1,13 @@
-The following steps can be used to create a new project.  We will assume that the AVS code is installed in `~/workspace/AssistedVolumeSegmentation` and we will be creating our project under `~/workspace/avs_projects/`.
+The following steps can be used to create a new project.  We will assume that the AVS code is installed in `~/workspace/AssistedVolumeSegmentation` and we will create a folder for projects under `~/workspace/AssistedVolumeSegmentation/projects/`.
 
 1. Create a project directory and a sample project config (correcting paths as necessary):
 
 ```
-export PROJECTS_PATH=~/workspace/avs_projects
+# we will create a projects folder under the AVS folder
+mkdir projects
+cd projects
+
+export PROJECTS_PATH=$AVS_PATH/projects
 mkdir $PROJECTS_PATH/highres_data
 export CURRENT_PROJECT=$PROJECTS_PATH/highres_data
 cp $AVS_PATH/sample_project_config.yaml $CURRENT_PROJECT/project_config.yaml
@@ -15,11 +19,10 @@ is commented to describe each of the parameters.
 
 2. Create overview of a sample
 
-An overview is a reduced resolution representation of the source data, which can be loaded into memory to annotate the region of interest.  The command for generating an overview is as follows.  This assumes we are in the path with the AVS scripts, and have activated the virtual environment.
+An overview is a reduced resolution representation of the source data, which can be loaded into memory to annotate the region of interest.  The command for generating an overview is as follows.  This assumes we have activated the virtual environment, which makes the convenience scripts like `get_data_overview` available to run.
 
 ```
-cd $AVS_PATH
-python3 -m get_data_overview --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
+get_data_overview --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
 ```
 This specifies a "subdir" number, which corresponds with a data source specification in the project config file (the number corresponds with the order in the list).
 
@@ -34,7 +37,7 @@ example launch command:
 ```
 Slicer $CURRENT_PROJECT/sample_121343/overviews/sample_stack.nii.gz $CURRENT_PROJECT/sample_121343/overviews/sample_stack.seg.nrrd
 ```
-it is also possible to do this launch directly from the `get_data_overview.py` script (and also `get_annotation_piece.py`) by passing `--launch` as a parameter.
+it is also possible to do this launch directly from the `get_data_overview` script (and also `get_annotation_piece`) by passing `--launch` as a parameter.
 
 We want to annotate one segment object that defines the covered region.  This is done in the "Segment Editor" mode (chosen from the drop down menu).  It may also help to change to "Red slice only" view (or similar) to get a larger view rather than viewing
 from each dimension.
@@ -53,13 +56,13 @@ An example of an annotated overview is as follows, showing a slice and a 3D repr
 After the region of interest has been defined, a map of the tiles that are within the covered region is produced.  Run the following script to generate the annotation tile map from the coverage segmentation:
 
 ```
-python3 -m find_annotation_pieces --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
+find_annotation_pieces --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
 ```
 
 An optional task that can be performed after finding the annotation piece map is to produce a copy of the source data using tiles just within the defined region.  This creates tiles of the source data, stored in `$PROJECTS_PATH/highres_data/sample_121431/sources` (or whatever the name of the project and subdir folder is). This is generally a fair bit smaller in storage size than the original source.  This can be done by running:
 
 ```
-python3 -m map_source_data --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
+map_source_data --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
 ```
 
 (If the size of the tiles has not been checked yet it may be best to create an annotation piece from step 5 under Performing Annotation and view it, to see if the size of the tile is suitable for annotation.  If the size needs changing, just update the project_config file, delete any tiles in the inprogress or sources folders and run step 4. again).
