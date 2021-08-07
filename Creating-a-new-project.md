@@ -57,7 +57,7 @@ In order to choose appropriate tiles to annotate, it helps to identify significa
 
 To identify a position of interest, go to the Segment Editor view in slicer (or any other view where you can see the coordinates displayed), with the overview volume loaded (eg from the previous step).  Move the mouse to a position with a feature of interest, and the coordinates of the position in the volume will be displayed in the bottom left corner, as follows.
 
-<img src="https://github.com/anthonyk91/AssistedVolumeSegmentation/blob/main/assets/interest_coords.png" alt="identifying coords of a feature of interest" height=100><br>
+<img src="https://github.com/anthonyk91/AssistedVolumeSegmentation/blob/main/assets/interest_coords.png" alt="identifying coords of a feature of interest" height=200><br>
 
 Two sets of coordinates are shown, here either (679.6, 2458.5, 1076.0) or (277, 1003, 439).  The first coordinates are in voxel coordinates in the source volume, and the second are in coordinates in the reduced overview volume.  Either can be used, as long as the setting for tiles_of_interest_units in the project_config.yaml file is set correctly (ie "source" or "overview").  Features of interest can be recorded in the project config file under "tiles_of_interest:".  Each position recorded represents a tile, ie the corresponding tile that the specified position is within.  The subdirectory number is also recorded for each position, and notes for each tile can also be recorded as comment, for example:
 ```
