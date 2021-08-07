@@ -45,7 +45,7 @@ If preferred tiles are specified under `tiles_of_interest` in the `project_confi
 In order to correct the model, the segmentations output from the model can be loaded as initial annotations, and manually corrected.  To produce an annotation tile using generated annotations, the following command can be used:
 
 ```
-get_annotation_piece --read_generated --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
+get_annotation_piece --read_generated --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0 --fold_number 0
 ```
 
 This is a variation on the previously described step 1 in [Performing Annotation](Performing-Annotation), starting with a generated annotation instead of an empty one. After a piece is generated, it can be loaded in Slicer, modified and saved, and then marked as completed when finished.
