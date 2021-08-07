@@ -38,7 +38,7 @@ python3 -m exec --mode test --folds 0 --exp_source $AVS_PATH/mdt_experiment --ex
 ```
 This will produce a number of generated tiles, which can be used for observing the output from the trained model and correcting the output to produce new annotations.  The number of tiles that will be produced is set by the `generate_number_tiles` parameter in the `project_config.yaml` file.  Note that this cannot be set too high as it will use a lot of memory, as the output of each generated tile is held in memory until all tiles are produced, to perform output using an ensemble of models.  If more generated tiles are required, it is better to run the process multiple times.
 
-If preferred tiles are specified under `tiles_of_interest` in the `project_config.yaml` file, these tiles will be used for generation (skipping any that are already in `inprogress` or `annotated`).  Otherwise random tiles will be chosen.  The environment variable `GENERATE_SUBDIR_NUMBER` can be used to specify which subdir random tiles will be selected from (eg `GENERATE_SUBDIR_NUMBER=0`).
+If preferred tiles are specified under `tiles_of_interest` in the `project_config.yaml` file, these tiles will be used for generation (skipping any that are already in `inprogress` or `annotated`).  Otherwise random tiles will be chosen.  The environment variable `GENERATE_SUBDIR_NUMBER` can be used to specify which subdir tiles will be selected from (eg `GENERATE_SUBDIR_NUMBER=0`).
 
 
 3. Perform annotation on generated data
