@@ -51,9 +51,25 @@ An example of an annotated overview is as follows, showing a slice and a 3D repr
 <img src="https://github.com/anthonyk91/AssistedVolumeSegmentation/blob/main/assets/overview_annotation.png" alt="overview annotation slice" height=300>
 <img src="https://github.com/anthonyk91/AssistedVolumeSegmentation/blob/main/assets/overview_3d.png" alt="overview annotation 3d" height=300><br>
 
-4. Find the annotation piece map
+4. Identify tiles of interest
 
-After the region of interest has been defined, a map of the tiles that are within the covered region is produced.  Run the following script to generate the annotation tile map from the coverage segmentation:
+In order to choose appropriate tiles to annotate, it helps to identify significant features in the data, and select these regions for annotation or for verifying generated data.  Using the overview visualisation of the data, a number of areas of interest in the data can be chosen.  It is good to select typical features, different variations of features in the data, boundary regions, and also unusual features, to select an informative set of tiles for annotating and verifying.
+
+To identify a position of interest, go to the Segment Editor view in slicer (or any other view where you can see the coordinates displayed), with the overview volume loaded (eg from the previous step).  Move the mouse to a position with a feature of interest, and the coordinates of the position in the volume will be displayed in the bottom left corner, as follows.
+
+<img src="https://github.com/anthonyk91/AssistedVolumeSegmentation/blob/main/assets/interest_coords.png" alt="identifying coords of a feature of interest" height=100><br>
+
+Two sets of coordinates are shown, here either (679.6, 2458.5, 1076.0) or (277, 1003, 439).  The first coordinates are in voxel coordinates in the source volume, and the second are in coordinates in the reduced overview volume.  Either can be used, as long as the setting for tiles_of_interest_units in the project_config.yaml file is set correctly (ie "source" or "overview").  Features of interest can be recorded in the project config file under "tiles_of_interest:".  Each position recorded represents a tile, ie the corresponding tile that the specified position is within.  The subdirectory number is also recorded for each position, and notes for each tile can also be recorded as comment, for example:
+```
+tiles_of_interest:
+ - 0 518 271 249 # corner region, with some large cells
+ - 0 351 555 831 # less dense region
+ - 0 683 412 342 # large cells
+```
+
+5. Find the annotation piece map
+
+After the covered region has been defined, a map of the tiles that are within the covered region is produced.  Run the following script to generate the annotation tile map from the coverage segmentation:
 
 ```
 find_annotation_pieces --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
