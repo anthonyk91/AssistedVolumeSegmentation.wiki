@@ -51,7 +51,7 @@ set_piece_complete --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
 The index number represents the tile number, and can be found from the file name of the tile that
 was annotated.
 
-This process can be repeated to produce manual annotations of several tiles, to cover various features present in the input.
+This process can be repeated to produce manual annotations of several tiles, to cover various features present in the input.  If a tile is found that has problematic data, the files for the tile (`x_x_x_data.nii.gz` and `x_x_x_annot.seg.nrrd`) can be moved to the `excluded` folder (represented with the `excluded_piece_path` tag in the project config file).
 
 Next step: [Performing Training](Performing-Training)
 
