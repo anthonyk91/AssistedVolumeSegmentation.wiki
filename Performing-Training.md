@@ -1,5 +1,5 @@
 
-7. Run model training
+1. Run model training
 
 Once some annotation has been done a segmentation model can be trained.  (The number of annotated tiles required is not clear, it may be sufficient to use one or two as a start).
 
@@ -25,7 +25,7 @@ python3 -m exec --mode train --folds 0 --exp_source $AVS_PATH/mdt_experiment --e
 
 This will run the training script and store the trained model under the experiment directory (specified in exp_dir).  Training will be performed using the annotated tiles from all of the project subdirectories, as they are considered as part of the same data distribution.  The `--folds 0` parameter specifies that one set of training will be run (additional folds are used to produce multiple training models for testing). If you want to look into more details of how the MDT program works there is more information in the [project repository](https://github.com/MIC-DKFZ/medicaldetectiontoolkit).
 
-8. Perform inference using the trained model
+2. Perform inference using the trained model
 
 Next the trained model can be run on additional source data tiles, to produce segmentations.
 This can be run using "test" mode of the training tool, which can be run as follows:
@@ -36,7 +36,7 @@ python3 -m exec --mode test --folds 0 --exp_source $AVS_PATH/mdt_experiment --ex
 ```
 This will produce a number of generated tiles, which can be used for observing the output from the trained model and correcting the output to produce new annotations.  The number of tiles that will be produced is set by the `generate_number_tiles` parameter in the `project_config.yaml` file.  The environment variable `GENERATE_SUBDIR_NUMBER` specifies which data subdir should be used to produce generated segmentations from.
 
-9. Perform annotation on generated data
+3. Perform annotation on generated data
 
 In order to correct the model, the segmentations output from the model can be loaded as initial annotations, and manually corrected.  To produce an annotation tile using generated annotations, the following command can be used:
 
@@ -49,7 +49,7 @@ This is a variation on step 5 above, starting with a generated annotation instea
 After one or more annotations have been produced, repeat steps 6 to 9 accordingly, until the model
 is producing suitable segmentations.
 
-10. Run inference on all tiles and produce a common segmentation of the dataset.
+4. Run inference on all tiles and produce a common segmentation of the dataset.
 
 The next step is to run the trained model on the full source data, producing annotations for each tile and storing the results into a common array, which is recorded in an HDF5 file.  This can be run as follows:
 ```
