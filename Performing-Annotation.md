@@ -1,13 +1,12 @@
 1. Produce an annotation tile and perform manual annotation
 
-Run the script to produce a tile at random from the source data:
+Run the script to produce a tile for annotation from the source data:
 
 ```
-get_annotation_piece --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0
+get_annotation_piece --config_file $CURRENT_PROJECT/project_config.yaml --subdir 0 --preferred
 ```
 
-This will generate an annotation tile and an empty segmentation file to record the annotation in, which is placed in the corresponding `sample_121431/inprogress` folder.  It is possible to choose a specific tile for annotation by passing `--index 5 1 3` as a parameter 
-with the corresponding tile index.  To annotate tiles for different subdirectories of the project the `--subdir` parameter can be changed.  After producing a tile, the manual annotation is done by running for example:
+This will generate an annotation tile and an empty segmentation file to record the annotation in, which is placed in the corresponding `sample_121431/inprogress` folder.  The `--preferred` flag indicates that a tile from the `tiles_of_interest` list in the config file should be chosen, which will select a tile from the list that is not already in the `inprogress` or `annotated` folders.  (If this flag is removed a random tile is chosen).  It is possible to choose a specific tile for annotation by passing `--index 5 1 3` as a parameter with the corresponding tile index.  To annotate tiles for different subdirectories of the project the `--subdir` parameter can be changed.  After producing a tile, the manual annotation is done by running for example:
 
 ```
 Slicer $CURRENT_PROJECT/sample_121431/inprogress/27_39_27_data.nii.gz $CURRENT_PROJECT/sample_121431/inprogress/27_39_27_annot.seg.nrrd
