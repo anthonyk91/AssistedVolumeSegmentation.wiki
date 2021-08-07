@@ -1,4 +1,4 @@
-5. Produce an annotation tile and perform manual annotation
+1. Produce an annotation tile and perform manual annotation
 
 Run the script to produce a tile at random from the source data:
 
@@ -38,7 +38,7 @@ Examples of useful annotation tools in Slicer:
   pixel islands is to choose Islands, Keep selected island and choose the largest section.  Rough
   edges can be tidied up with Grow, Shrink (or Shrink, Grow).
 
-6. Mark annotation piece as completed
+2. Mark annotation piece as completed
 
 After an annotation is completed, the piece needs to be marked as completed.  This trims the overlapping
 boundary with neighbouring pieces, and places the resulting piece in `$CURRENT_PROJECT/sample_121431/completed`.
