@@ -62,4 +62,10 @@ export GENERATE_FULL=1
 python3 -m exec --mode test --folds 0 --exp_source $AVS_PATH/mdt_experiment --exp_dir $CURRENT_PROJECT/exp_output
 ```
 
-This will generate an annotation for each tile and record it in a common array in HDF5 format, for example `$CURRENT_PROJECT/sample_121431/generated_data.h5`.  This will run on each subdir of the data and produce a separate output file for each subdir.  If only a single subdir should be used to produce output for, the environment variable `GENERATE_SUBDIR_NUMBER` can be set before running, eg `GENERATE_SUBDIR_NUMBER=0`. (Currently generating full output is supported for semantic segmentation with one class.)
+This will generate an annotation for each tile and record it in a common array in HDF5 format, for example `$CURRENT_PROJECT/sample_121431/generated_data.h5`.  This will run on each subdir of the data and produce a separate output file for each subdir.  If only a single subdir should be used to produce output for, the environment variable `GENERATE_SUBDIR_NUMBER` can be set before running, eg `GENERATE_SUBDIR_NUMBER=0`. (Currently generating full output is supported for semantic segmentation with one class.). The generated data in the `generated_data.h5` file can then be used for further analysis of the segmented regions.
+
+The full generated data array can be too large to open as a visualisation, so it is possible to produce a reduced version as an overview.  This can be done with the following command:
+```
+get_data_overview --config_file $CURRENT_PROJECT/project_config.yaml --generated_data $CURRENT_PROJECT/sample_121431/generated_data.h5 --generated_data_output $CURRENT_PROJECT/sample_121431/generated_data_overview.seg.nrrd
+```
+This will produce a downsampled version of the generated data as a segmentation file, which can then be opened in Slicer for visualising the generated output.  It is also possible to open the overview volume with it for comparison (eg `$CURRENT_PROJECT/sample_121431/overviews/sample_stack.nii.gz`, see [Creating a new project](Creating-a-new-project), as they should correspond.
