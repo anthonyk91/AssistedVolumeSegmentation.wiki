@@ -6,9 +6,8 @@ Once some annotation has been done a segmentation model can be trained.  (The nu
 Before training, it is necessary to check/update the `data_stats` values in the `project_config.yaml` file for the project.  This can be done by running:
 
 ```
-find_stats --config_file=$CURRENT_PROJECT/project_config.yaml --subdir 0
+find_stats --config_file=$CURRENT_PROJECT/project_config.yaml
 ```
-(currently it requires a subdir to be specified and will only collect stats on that subdir, this [will be updated](https://github.com/anthonyk91/AssistedVolumeSegmentation/issues/7) to collect stats from all of the subdirs together)
 
 To run training, first set the following environment variable to specify how the annotation data should be accessed, for example:
 
