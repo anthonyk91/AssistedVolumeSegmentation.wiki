@@ -23,7 +23,7 @@ cd $AVS_PATH/3rdparty/medicaldetectiontoolkit
 python3 -m exec --mode train --folds 0 --exp_source $AVS_PATH/mdt_experiment --exp_dir $CURRENT_PROJECT/training_output
 ```
 
-This will run the training script and store the trained model under the experiment directory (specified by `--exp_dir``).  Training will be performed using the annotated tiles from all of the project subdirectories, as they are considered as part of the same data distribution.  The `--folds 0` parameter specifies that one set of training will be run. If you want to look into more details of how the MDT program works there is more information in the [project repository](https://github.com/MIC-DKFZ/medicaldetectiontoolkit).
+This will run the training script and store the trained model under the experiment directory (specified by `--exp_dir`).  Training will be performed using the annotated tiles from all of the project subdirectories, as they are considered as part of the same data distribution.  The `--folds 0` parameter specifies that one set of training will be run. If you want to look into more details of how the MDT program works there is more information in the [project repository](https://github.com/MIC-DKFZ/medicaldetectiontoolkit).
 
 If a second stage of training is performed, for example after training one model then producing updated annotations and then training a second model, it is possible to specify a different training output directory, such as using `--exp_dir $CURRENT_PROJECT/training_output2`.  Note that if a different training folder is used the `generator_output_path` in `project_config.yaml` should be updated accordingly, so that the appropriate output folder can be used, for example for creating annotations from generated tiles.
 
